@@ -40,6 +40,10 @@ An audit of our own code found problems we would have shipped: GitHub CI runs we
 
 Honest output. The certificate separates what was measured from what was inferred, and a verdict from the offline template client says so. The sandbox drops all capabilities, runs read-only as a non-root user, and gives tests no network. Claims link to real GitHub URLs.
 
+JATAYU's Defibrillator is honest: when it cannot verify a fix, it reports the failure with specific remaining risks instead of declaring victory. We tested it on `bower/bower`, a project too architecturally degraded for dependency fixes alone. The engine correctly refused to declare a resurrection: the baseline build failed, `npm audit fix` exited 1, and the Proof of Life reads `PULSE NOT RESTORED` with each skipped and failed task named. On `kriskowal/q` it measured 243 passing tests before and after and reported `ALREADY PASSING` — a health measurement, not a fake red-to-green. A fully dynamic task generator is the next milestone, documented as a post-hackathon roadmap spec rather than claimed as a shipped feature.
+
+In the video, say this explicitly: the limitation is integrity, not incapacity.
+
 ## What we learned
 
 A forensic tool is only as useful as its refusal to guess. Gating each stage on evidence (minimum events, valid task graph) caught more bad runs than any prompt wording did. Having an agent audit our code was more valuable than having it write new features.
