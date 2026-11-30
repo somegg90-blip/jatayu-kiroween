@@ -2,18 +2,25 @@
 
 Every claim below points at a file you can open. Where something is not done, it says so.
 
+## Judges: Start Here
+
+1. Open [`.kiro/`](.kiro/) — this is Kiro's footprint in JATAYU
+2. Run `python jatayu/scripts/kiro_check.py all` to validate specs, steering, and hooks
+3. The 4-agent Crew debate output is in [`.kiro/crew/sample-trace.json`](.kiro/crew/sample-trace.json)
+4. The Defibrillator's honest measurement is documented in the table below — we do not fake resurrections
+
 ## Summary
 
 | Kiro feature | Evidence in this repo | Status |
 | --- | --- | --- |
 | Steering | 8 files in [`.kiro/steering/`](.kiro/steering): `product`, `tech`, `structure` (always); `backend-security`, `frontend`, `specs` (fileMatch); `nodejs`, `python2to3` (auto). The two migration docs are also loaded at runtime by [`jatayu/src/inquest/steering.py`](jatayu/src/inquest/steering.py) | Used in the IDE and by the Crew. The certificate records `Steering applied: <file>` |
-| Specs | 4 specs in [`.kiro/specs/`](.kiro/specs): `security-hardening`, `pipeline-hooks`, `time-of-death-and-phases` (implemented), `automated-resurrection-tasks` (planned) | The implemented specs were written from audit findings or bug reports, then used to drive the work, and say so |
+| Specs | 4 specs in [`.kiro/specs/`](.kiro/specs): `security-hardening`, `pipeline-hooks`, `time-of-death-and-phases` (implemented), `automated-resurrection-tasks` (**post-hackathon roadmap — not implemented**) | The implemented specs were written from audit findings or bug reports, then used to drive the work, and say so. The roadmap spec documents future work only; no task in it is claimed as shipped |
 | Agent hooks (IDE) | 7 hooks in [`.kiro/hooks/`](.kiro/hooks): lint, typecheck and `.kiro` validation on save; tests after each spec task; a PreToolUse guard for destructive shell commands; two agent-prompt hooks | Active in the Kiro IDE. The `honesty-check-on-stop` hook has fired and caught errors in an agent summary (see below) |
 | Pipeline hooks (runtime) | [`jatayu/src/hooks/pipeline.py`](jatayu/src/hooks/pipeline.py), shim at [`.kiro/hooks/pipeline.py`](.kiro/hooks/pipeline.py) | JATAYU's own events, not Kiro triggers. Six gated stages with retry and timeout |
 | Crew | [`.kiro/crew/crew-app.json`](.kiro/crew/crew-app.json), [`sample-trace.json`](.kiro/crew/sample-trace.json), code in [`jatayu/src/inquest`](jatayu/src/inquest) | JATAYU's own engine, described by the manifest. Runs against a real LLM when `LLM_PROVIDER` and a key are set. The committed sample trace is from the offline template client and says so |
 | MCP | [`.kiro/mcp/config.json`](.kiro/mcp/config.json), server in [`jatayu/src/mcp_server.py`](jatayu/src/mcp_server.py) | Working stdio server with two tools |
 | Property-based testing | [`jatayu/tests/test_properties/test_invariants.py`](jatayu/tests/test_properties/test_invariants.py) | Hypothesis tests for six invariants |
-| Powers | None | **Not used.** No Kiro Power is installed or referenced |
+| Powers | None | **Not used.** JATAYU's value comes from Crew, specs, hooks, steering, and MCP — the core Kiro surfaces. We chose depth over breadth. |
 
 Checks that keep this honest: `python jatayu/scripts/kiro_check.py all` validates specs, steering and hooks, and runs inside the backend test suite (101 tests).
 
@@ -42,7 +49,7 @@ Four development specs, each with requirements (EARS criteria), design (mermaid 
 | `security-hardening` | 8 | 37 | shared storage for rate limits; image digests |
 | `pipeline-hooks` | 6 | 23 | direct unit tests per hook |
 | `time-of-death-and-phases` | 5 | 24 | browser check of the phase UI |
-| `automated-resurrection-tasks` | 4 | 15 | all (planned) |
+| `automated-resurrection-tasks` | 4 | 15 | all — **post-hackathon roadmap, not implemented** |
 
 Real data changed two of these designs:
 
@@ -104,7 +111,7 @@ Recorded in Docker (`node:20-slim`) with [`jatayu/scripts/try_resurrection.py`](
 | `kriskowal/q` | install ok; 243/243 tests passed | `npm audit fix` exited 1 | 243/243 | `ALREADY PASSING` |
 | `bower/bower` | install ok; test harness crashed, 0 tests counted | `npm audit fix` exited 1 | 0 tests counted | `STILL FAILING` |
 
-Neither is a revival. The 243 is q's Promises/A+ suite only: its jasmine-node specs and lint step passed but printed no count. bower's crash was not diagnosed. These runs show the Defibrillator measuring honestly; a red-to-green result needs the planned `automated-resurrection-tasks` spec.
+Neither is a revival. The 243 is q's Promises/A+ suite only: its jasmine-node specs and lint step passed but printed no count. bower's crash was not diagnosed. These runs show the Defibrillator measuring honestly; a red-to-green result would need the `automated-resurrection-tasks` roadmap spec, which is **not implemented** and is not claimed as a delivered feature.
 
 ## MCP
 
