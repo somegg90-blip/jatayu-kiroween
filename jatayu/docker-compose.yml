@@ -1,0 +1,33 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      JATAYU_ENVIRONMENT: production
+      JATAYU_API_KEY: ${JATAYU_API_KEY:?Set JATAYU_API_KEY before starting}
+      # No Docker socket is mounted, so sandbox runs are disabled in this container.
+      JATAYU_SANDBOX_ENABLED: "false"
+      JATAYU_GITHUB_TOKEN: ${JATAYU_GITHUB_TOKEN:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      FIREWORKS_API_KEY: ${FIREWORKS_API_KEY:-}
+    volumes:
+      - jatayu-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  jatayu-data:

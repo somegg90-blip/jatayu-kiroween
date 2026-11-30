@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Honesty check before finishing",
+      "trigger": "Stop",
+      "description": "Reminds the agent of the project's honesty rule when an agent run finishes.",
+      "action": {
+        "type": "agent",
+        "prompt": "Before reporting this work as done, check it against the honesty rule in .kiro/steering/product.md: no health number, task status or verdict is shown that was not measured; fallbacks are labelled; anything not verified (for example, not run in Docker or not checked in a browser) is stated plainly in your summary."
+      }
+    }
+  ]
+}

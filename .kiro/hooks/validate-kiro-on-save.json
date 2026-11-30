@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate .kiro on save",
+      "trigger": "PostFileSave",
+      "description": "Checks spec structure and requirement references, steering front matter and file references, and hook definitions whenever a file under .kiro is saved.",
+      "matcher": "\\.kiro[\\\\/](specs|steering|hooks)[\\\\/]",
+      "action": {
+        "type": "command",
+        "command": "python jatayu/scripts/kiro_check.py all",
+        "timeout": 30
+      }
+    }
+  ]
+}

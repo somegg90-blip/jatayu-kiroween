@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Confirm destructive shell commands",
+      "trigger": "PreToolUse",
+      "description": "Asks the user before the agent runs a force push, hard reset, recursive delete, npm audit fix --force, or a docker flag that weakens the JATAYU sandbox (--privileged, docker.sock, --network host, --cap-add).",
+      "matcher": "execute_pwsh|control_pwsh_process|shell|bash",
+      "action": {
+        "type": "command",
+        "command": "python jatayu/scripts/guard_shell.py",
+        "timeout": 10
+      }
+    }
+  ]
+}

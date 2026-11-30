@@ -1,0 +1,15 @@
+{
+    "version":  "v1",
+    "hooks":  [
+                  {
+                      "name":  "Run backend tests after each spec task",
+                      "trigger":  "PostTaskExec",
+                      "description":  "Runs the backend test suite, including the property-based tests, after a spec task completes.",
+                      "action":  {
+                                     "type":  "command",
+                                     "command":  "python jatayu/scripts/check.py test",
+                                     "timeout":  300
+                                 }
+                  }
+              ]
+}

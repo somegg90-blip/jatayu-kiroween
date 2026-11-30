@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Typecheck frontend on save",
+      "trigger": "PostFileSave",
+      "description": "Type-checks the React app whenever a TypeScript file is saved.",
+      "matcher": "apps[\\\\/]web[\\\\/]src[\\\\/].*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "npm --prefix apps/web exec -- tsc --noEmit",
+        "timeout": 90
+      }
+    }
+  ]
+}

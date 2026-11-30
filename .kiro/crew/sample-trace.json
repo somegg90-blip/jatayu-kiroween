@@ -1,0 +1,376 @@
+{
+  "note": "Input timeline is synthetic. Output comes from the client named below.",
+  "llm_client": "DeterministicLLMClient",
+  "is_deterministic_template": true,
+  "input_events": [
+    {
+      "id": "commit-0001",
+      "type": "AUTHOR_CHURN",
+      "timestamp": "2023-01-10T00:00:00Z",
+      "severity": "warning",
+      "actor": "maintainer",
+      "description": "Lead maintainer stopped committing",
+      "sourceRef": "commit:a1b2c3d",
+      "metadata": null
+    },
+    {
+      "id": "analysis-0002",
+      "type": "COMMIT_FREQUENCY_DROP",
+      "timestamp": "2023-02-24T00:00:00Z",
+      "severity": "critical",
+      "actor": "maintainer",
+      "description": "Weekly commits fell from 14 to 1",
+      "sourceRef": "analysis:cadence",
+      "metadata": null
+    },
+    {
+      "id": "ci-0003",
+      "type": "CI_FAILURE",
+      "timestamp": "2023-04-10T00:00:00Z",
+      "severity": "critical",
+      "actor": "maintainer",
+      "description": "Workflow run 4492 failure",
+      "sourceRef": "ci:4492",
+      "metadata": null
+    },
+    {
+      "id": "ci-0004",
+      "type": "CI_FAILURE",
+      "timestamp": "2023-05-25T00:00:00Z",
+      "severity": "critical",
+      "actor": "maintainer",
+      "description": "Workflow run 4510 failure",
+      "sourceRef": "ci:4510",
+      "metadata": null
+    },
+    {
+      "id": "issue-0005",
+      "type": "STALLED_ISSUE",
+      "timestamp": "2023-07-09T00:00:00Z",
+      "severity": "info",
+      "actor": "maintainer",
+      "description": "Issue #118 open 400 days: Build fails on Node 18",
+      "sourceRef": "issue:118",
+      "metadata": null
+    },
+    {
+      "id": "pr-0006",
+      "type": "ABANDONED_PR",
+      "timestamp": "2023-08-23T00:00:00Z",
+      "severity": "info",
+      "actor": "maintainer",
+      "description": "PR #131 open 380 days: Bump dependencies",
+      "sourceRef": "pr:131",
+      "metadata": null
+    },
+    {
+      "id": "commit-0007",
+      "type": "CORE_FILE_DELETED",
+      "timestamp": "2023-10-07T00:00:00Z",
+      "severity": "critical",
+      "actor": "maintainer",
+      "description": "package-lock.json deleted",
+      "sourceRef": "commit:e5f6a7b",
+      "metadata": null
+    }
+  ],
+  "log": [
+    {
+      "round": 1,
+      "agentName": "forensic-agent",
+      "agentRole": "Forensic investigator",
+      "hypothesis": "Technical decline began with AUTHOR_CHURN.",
+      "confidence": 90.0,
+      "rationale": "Technical decline began with AUTHOR_CHURN.",
+      "timestamp": "2026-11-18T15:16:37.929881+05:45",
+      "structuredOutput": {
+        "agent": "forensic",
+        "hypothesis": "Technical decline began with AUTHOR_CHURN.",
+        "causalChain": [
+          {
+            "step": 1,
+            "description": "AUTHOR_CHURN: Lead maintainer stopped committing",
+            "eventIds": [
+              "commit-0001"
+            ]
+          },
+          {
+            "step": 2,
+            "description": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1",
+            "eventIds": [
+              "analysis-0002"
+            ]
+          },
+          {
+            "step": 3,
+            "description": "CI_FAILURE: Workflow run 4492 failure",
+            "eventIds": [
+              "ci-0003"
+            ]
+          }
+        ],
+        "keyEvidence": [
+          {
+            "eventId": "commit-0001",
+            "observation": "AUTHOR_CHURN: Lead maintainer stopped committing"
+          },
+          {
+            "eventId": "analysis-0002",
+            "observation": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1"
+          },
+          {
+            "eventId": "ci-0003",
+            "observation": "CI_FAILURE: Workflow run 4492 failure"
+          }
+        ],
+        "evidenceGaps": [
+          "No commit diffs or dependency manifests are present in the timeline."
+        ],
+        "confidence": 90,
+        "whatWouldChangeMyMind": "A later event showing the build restored to green with passing tests would refute a terminal technical root cause."
+      }
+    },
+    {
+      "round": 2,
+      "agentName": "architect-agent",
+      "agentRole": "Architectural reviewer",
+      "hypothesis": "Structural cost accumulated around AUTHOR_CHURN.",
+      "confidence": 85.0,
+      "rationale": "Structural cost accumulated around AUTHOR_CHURN.",
+      "timestamp": "2026-11-18T15:16:37.929881+05:45",
+      "structuredOutput": {
+        "agent": "architect",
+        "hypothesis": "Structural cost accumulated around AUTHOR_CHURN.",
+        "architecturalFindings": [
+          {
+            "finding": "AUTHOR_CHURN: Lead maintainer stopped committing",
+            "type": "tech_debt",
+            "isInference": true,
+            "eventIds": [
+              "commit-0001"
+            ]
+          },
+          {
+            "finding": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1",
+            "type": "tech_debt",
+            "isInference": true,
+            "eventIds": [
+              "analysis-0002"
+            ]
+          },
+          {
+            "finding": "CI_FAILURE: Workflow run 4492 failure",
+            "type": "tech_debt",
+            "isInference": true,
+            "eventIds": [
+              "ci-0003"
+            ]
+          }
+        ],
+        "decisionsAssessment": [
+          {
+            "decision": "AUTHOR_CHURN: Lead maintainer stopped committing",
+            "verdict": "unclear",
+            "eventIds": [
+              "commit-0001"
+            ]
+          },
+          {
+            "decision": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1",
+            "verdict": "unclear",
+            "eventIds": [
+              "analysis-0002"
+            ]
+          },
+          {
+            "decision": "CI_FAILURE: Workflow run 4492 failure",
+            "verdict": "unclear",
+            "eventIds": [
+              "ci-0003"
+            ]
+          }
+        ],
+        "evidenceGaps": [
+          "No file-level coupling metrics or migration plans appear in the timeline."
+        ],
+        "confidence": 85,
+        "whatWouldChangeMyMind": "A timeline event documenting a successful modular refactor with reduced coupling would overturn the structural-decay hypothesis."
+      }
+    },
+    {
+      "round": 3,
+      "agentName": "product-agent",
+      "agentRole": "Product analyst",
+      "hypothesis": "User demand decayed while maintainers stayed focused on internal work.",
+      "confidence": 80.0,
+      "rationale": "User demand decayed while maintainers stayed focused on internal work.",
+      "timestamp": "2026-11-18T15:16:37.929881+05:45",
+      "structuredOutput": {
+        "agent": "product",
+        "hypothesis": "User demand decayed while maintainers stayed focused on internal work.",
+        "marketSignals": [
+          {
+            "signal": "AUTHOR_CHURN: Lead maintainer stopped committing",
+            "type": "demand",
+            "direction": "negative",
+            "eventIds": [
+              "commit-0001"
+            ]
+          },
+          {
+            "signal": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1",
+            "type": "demand",
+            "direction": "negative",
+            "eventIds": [
+              "analysis-0002"
+            ]
+          },
+          {
+            "signal": "CI_FAILURE: Workflow run 4492 failure",
+            "type": "demand",
+            "direction": "negative",
+            "eventIds": [
+              "ci-0003"
+            ]
+          }
+        ],
+        "userNeedsUnmet": [
+          {
+            "need": "AUTHOR_CHURN: Lead maintainer stopped committing",
+            "eventIds": [
+              "commit-0001"
+            ]
+          },
+          {
+            "need": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1",
+            "eventIds": [
+              "analysis-0002"
+            ]
+          },
+          {
+            "need": "CI_FAILURE: Workflow run 4492 failure",
+            "eventIds": [
+              "ci-0003"
+            ]
+          }
+        ],
+        "evidenceGaps": [
+          "No download counts, competitor comparisons, or release adoption data appear in the timeline."
+        ],
+        "confidence": 80,
+        "whatWouldChangeMyMind": "An event showing a surge in new issue reporters or successful releases would contradict a demand-collapse explanation."
+      }
+    },
+    {
+      "round": 4,
+      "agentName": "skeptic-agent",
+      "agentRole": "Adversarial reviewer",
+      "hypothesis": "The leading hypothesis treats the earliest observed event as a cause, when it may be a downstream symptom of a later decision.",
+      "confidence": 75.0,
+      "rationale": "The leading hypothesis treats the earliest observed event as a cause, when it may be a downstream symptom of a later decision.",
+      "timestamp": "2026-11-18T15:16:37.929881+05:45",
+      "structuredOutput": {
+        "agent": "skeptic",
+        "leadingHypothesisRestated": "Technical decline began with AUTHOR_CHURN.",
+        "disagreement": "The leading hypothesis treats the earliest observed event as a cause, when it may be a downstream symptom of a later decision.",
+        "weaknesses": [
+          {
+            "weakness": "The causal chain assumes temporal order implies causation.",
+            "type": "weak_inference",
+            "eventIds": [
+              "commit-0001"
+            ]
+          }
+        ],
+        "alternativeHypotheses": [
+          {
+            "hypothesis": "The decline was a deliberate maintenance handoff rather than a technical failure.",
+            "whyItFitsBetter": "It explains the absence of later activity without assuming a technical breakdown.",
+            "eventIds": [
+              "commit-0001",
+              "analysis-0002"
+            ]
+          }
+        ],
+        "evidenceGaps": [
+          "No maintainer announcement or handoff record appears in the timeline."
+        ],
+        "confidence": 75,
+        "whatWouldChangeMyMind": "A maintainer statement explicitly abandoning the project would make the deliberate-handoff alternative stronger; a postmortem naming a technical root cause would make me drop it."
+      }
+    },
+    {
+      "round": 5,
+      "agentName": "forensic-agent",
+      "agentRole": "Forensic investigator (rebuttal)",
+      "hypothesis": "Technical decline began with AUTHOR_CHURN.",
+      "confidence": 90.0,
+      "rationale": "After the Skeptic: Technical decline began with AUTHOR_CHURN.",
+      "timestamp": "2026-11-18T15:16:37.929881+05:45",
+      "structuredOutput": {
+        "agent": "forensic",
+        "hypothesis": "Technical decline began with AUTHOR_CHURN.",
+        "causalChain": [
+          {
+            "step": 1,
+            "description": "AUTHOR_CHURN: Lead maintainer stopped committing",
+            "eventIds": [
+              "commit-0001"
+            ]
+          },
+          {
+            "step": 2,
+            "description": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1",
+            "eventIds": [
+              "analysis-0002"
+            ]
+          },
+          {
+            "step": 3,
+            "description": "CI_FAILURE: Workflow run 4492 failure",
+            "eventIds": [
+              "ci-0003"
+            ]
+          }
+        ],
+        "keyEvidence": [
+          {
+            "eventId": "commit-0001",
+            "observation": "AUTHOR_CHURN: Lead maintainer stopped committing"
+          },
+          {
+            "eventId": "analysis-0002",
+            "observation": "COMMIT_FREQUENCY_DROP: Weekly commits fell from 14 to 1"
+          },
+          {
+            "eventId": "ci-0003",
+            "observation": "CI_FAILURE: Workflow run 4492 failure"
+          }
+        ],
+        "evidenceGaps": [
+          "No commit diffs or dependency manifests are present in the timeline."
+        ],
+        "confidence": 90,
+        "whatWouldChangeMyMind": "A later event showing the build restored to green with passing tests would refute a terminal technical root cause."
+      }
+    }
+  ],
+  "verdict": {
+    "id": "verdict-example-dead-project",
+    "repoId": "example-dead-project",
+    "causeOfDeath": "Technical decline began with AUTHOR_CHURN.",
+    "confidence": 66.2,
+    "timeOfDeath": "2023-10-07T00:00:00Z",
+    "contributingFactors": [
+      "ABANDONED_PR",
+      "AUTHOR_CHURN",
+      "CI_FAILURE",
+      "COMMIT_FREQUENCY_DROP",
+      "CORE_FILE_DELETED",
+      "STALLED_ISSUE"
+    ],
+    "dissentNote": "The leading hypothesis treats the earliest observed event as a cause, when it may be a downstream symptom of a later decision.",
+    "createdAt": "2026-11-18T15:16:37.929881+05:45"
+  },
+  "consensus_rule": "confidence = mean(Architect, Product, Forensic-after-rebuttal) - 0.25 * Skeptic confidence"
+}

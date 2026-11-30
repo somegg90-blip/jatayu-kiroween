@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "jatayu-forensics": {
+      "command": "jatayu/.venv/Scripts/python.exe",
+      "args": ["-m", "src.mcp_server"],
+      "env": {
+        "PYTHONPATH": "jatayu",
+        "JATAYU_GITHUB_TOKEN": ""
+      },
+      "disabled": false,
+      "autoApprove": ["query_osv", "list_failed_runs"]
+    }
+  }
+}

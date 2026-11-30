@@ -1,0 +1,16 @@
+{
+    "version":  "v1",
+    "hooks":  [
+                  {
+                      "name":  "Lint backend on save",
+                      "trigger":  "PostFileSave",
+                      "description":  "Runs ruff on the FastAPI backend whenever a Python file is saved.",
+                      "matcher":  "jatayu[\\\\/](src|tests)[\\\\/].*\\.py$",
+                      "action":  {
+                                     "type":  "command",
+                                     "command":  "python jatayu/scripts/check.py lint",
+                                     "timeout":  60
+                                 }
+                  }
+              ]
+}

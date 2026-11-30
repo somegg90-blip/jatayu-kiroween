@@ -1,0 +1,75 @@
+{
+  "name": "jatayu-inquest",
+  "version": "0.1.0",
+  "category": "forensic-analysis",
+  "description": "A four-agent Crew that debates why a repository died, cites timeline events for every claim, and records dissent and confidence.",
+  "implementation": {
+    "language": "python",
+    "entrypoint": "jatayu/src/inquest/engine.py:InquestEngine.run",
+    "prompts": "jatayu/src/inquest/agents.py",
+    "output_models": "jatayu/src/types.py (ForensicAnalysis, ArchitectAnalysis, ProductAnalysis, SkepticAnalysis)",
+    "note": "The prompts live in code, not in this file, so there is one source of truth. This manifest describes the Crew; the backend executes it."
+  },
+  "agents": [
+    {
+      "name": "forensic-agent",
+      "role": "Forensic investigator",
+      "focus": "technical",
+      "bias": "technical",
+      "produces": "ForensicAnalysis: hypothesis, causalChain, keyEvidence, evidenceGaps, confidence, whatWouldChangeMyMind"
+    },
+    {
+      "name": "architect-agent",
+      "role": "Architectural reviewer",
+      "focus": "architectural",
+      "bias": "technical",
+      "produces": "ArchitectAnalysis: hypothesis, architecturalFindings, decisionsAssessment, evidenceGaps, confidence, whatWouldChangeMyMind",
+      "steering": "Receives .kiro/steering/nodejs.md or python2to3.md as steering_guidance when the repository's primary language matches (jatayu/src/inquest/steering.py)."
+    },
+    {
+      "name": "product-agent",
+      "role": "Product analyst",
+      "focus": "market",
+      "bias": "market",
+      "produces": "ProductAnalysis: hypothesis, marketSignals, userNeedsUnmet, evidenceGaps, confidence, whatWouldChangeMyMind"
+    },
+    {
+      "name": "skeptic-agent",
+      "role": "Adversarial reviewer",
+      "focus": "human",
+      "bias": "must disagree with the leading hypothesis",
+      "produces": "SkepticAnalysis: leadingHypothesisRestated, disagreement, weaknesses, alternativeHypotheses, evidenceGaps, confidence, whatWouldChangeMyMind"
+    }
+  ],
+  "flow": [
+    "Round 1: forensic-agent reads the focus timeline (top 50 events by score) and proposes the leading hypothesis.",
+    "Rounds 2-3: architect-agent and product-agent analyze the same timeline with the leading hypothesis visible.",
+    "Round 4: skeptic-agent must attack the leading hypothesis and propose at least one alternative that fits the evidence.",
+    "Round 5 (rebuttal): forensic-agent receives the Skeptic's structured attack and revises or defends its hypothesis and confidence with cited events.",
+    "Verdict: cause of death is the rebuttal hypothesis; dissent is the Skeptic's disagreement."
+  ],
+  "consensus": {
+    "rule": "confidence = mean(architect, product, forensic-after-rebuttal) - 0.25 * skeptic confidence, floored at 0",
+    "status": "heuristic. The 0.25 weight is a starting value, not calibrated against outcomes."
+  },
+  "guardrails": [
+    "Every claim must cite timeline event IDs. A claim whose cited IDs resolve to no evidence falls back to the first evidence item and is flagged by the post-inquest hook.",
+    "Repository text is treated as untrusted data in every prompt.",
+    "The pre-inquest hook blocks the Crew when the timeline has fewer than 10 events."
+  ],
+  "input": {
+    "type": "InquestContext",
+    "fields": ["repo_id", "evidence[]", "events[]", "vitals", "leading_hypothesis", "steering"]
+  },
+  "output": {
+    "type": "InquestResult",
+    "fields": ["verdict", "claims[]", "log", "structured_outputs"]
+  },
+  "invocation": "POST /api/v1/repos/{repo_id}/autopsy -> _build_case -> InquestEngine().run(InquestContext(...)) in jatayu/src/api/routes.py",
+  "sample_trace": ".kiro/crew/sample-trace.json",
+  "regenerate_trace": "cd jatayu && python scripts/export_crew_trace.py",
+  "limitations": [
+    "Without LLM_PROVIDER and an API key, the deterministic template client answers. The sample trace is from that client and says so.",
+    "The debate is one pass plus one rebuttal, not an open-ended multi-round negotiation."
+  ]
+}

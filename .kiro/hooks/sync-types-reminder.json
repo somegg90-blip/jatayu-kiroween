@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep frontend types in sync",
+      "trigger": "PostFileSave",
+      "description": "Reminds the agent to mirror backend model changes in the frontend types.",
+      "matcher": "jatayu[\\\\/]src[\\\\/]types\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "jatayu/src/types.py was just saved. If a model or field the API returns was added, renamed or removed, update the camelCase mirror in apps/web/src/types.ts in the same change. New fields on stored models (DeathCertificate, TimelineEvent, ProofOfLife) must be optional in both files so certificates saved earlier still load. Then run `cd apps/web && npm run build` to confirm the typecheck passes."
+      }
+    }
+  ]
+}

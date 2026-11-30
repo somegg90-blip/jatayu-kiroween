@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Secrets and local config
+# jatayu/.env holds JATAYU_GITHUB_TOKEN, JATAYU_API_KEY and LLM keys.
+# apps/web/.env.development holds VITE_API_KEY. Only the .env.example files are tracked.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Kiro: everything under .kiro/ is tracked (steering, specs, hooks, crew, mcp/config.json)
+# EXCEPT settings/, which is per-machine and can hold real MCP tokens.
+.kiro/settings/
+
+# ---------------------------------------------------------------------------
+# Local data produced by running JATAYU
+# ---------------------------------------------------------------------------
+*.db
+*.sqlite3
+*.db-journal
+data/
+artifacts/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Node / Vite
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Logs and scratch output
+# ---------------------------------------------------------------------------
+*.log
+*.out
+*.pkl
+*.tmp
+
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
