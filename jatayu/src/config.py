@@ -72,8 +72,7 @@ class Settings(BaseSettings):
         default_factory=lambda: [
             "http://localhost:5173",
             "http://127.0.0.1:5173",
-            "https://jatayu-web.onrender.com",
-            "https://jataayu-kiroween.vercel.app",
+            "https://jatayu-kiroween.vercel.app",
         ],
         description="Origins permitted by CORS middleware.",
     )
