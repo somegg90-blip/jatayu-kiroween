@@ -83,10 +83,10 @@ export function caseIdForRepo(repo: string): string {
 /** Queue an asynchronous autopsy for a repository. */
 export async function startAutopsy(repo: string): Promise<JobAcceptance> {
   const fullName = normalizeRepo(repo);
-  const repoId = fullName.replace('/', '-');
+  const repoUrl = `https://github.com/${fullName}`;
   const { data } = await apiClient.post<JobAcceptance>(
-    `/repos/${encodeURIComponent(repoId)}/autopsy`,
-    { repo: fullName },
+    '/inquest',
+    { repo_url: repoUrl },
   );
   return data;
 }
