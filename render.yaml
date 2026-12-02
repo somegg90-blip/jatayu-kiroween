@@ -1,0 +1,49 @@
+# Render Blueprint for JATAYU (monorepo: jatayu/ backend, apps/web/ frontend).
+# Deploy from https://github.com/somegg90-blip/jatayu-kiroween with "Blueprint".
+# Service names determine the public URLs:
+#   https://jatayu-api.onrender.com
+#   https://jatayu-web.onrender.com
+
+services:
+  - type: web
+    name: jatayu-api
+    runtime: python
+    plan: free
+    buildCommand: "cd jatayu && pip install -r requirements.txt"
+    startCommand: "cd jatayu && uvicorn src.main:app --host 0.0.0.0 --port 10000"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: JATAYU_ENVIRONMENT
+        value: production
+      - key: JATAYU_CORS_ORIGINS
+        value: '["https://jatayu-web.onrender.com","http://localhost:5173"]'
+      - key: JATAYU_API_KEY
+        sync: false # set the same value here and on jatayu-web as VITE_API_KEY
+      - key: JATAYU_GITHUB_TOKEN
+        sync: false # required: avoids GitHub's 60/hour anonymous limit
+      - key: LLM_PROVIDER
+        value: fireworks
+      - key: FIREWORKS_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: accounts/fireworks/models/llama-v3p1-8b-instruct
+      # Render containers have no Docker daemon. Sandbox jobs are disabled here;
+      # the API still serves certificates, timelines and evidence normally.
+      - key: JATAYU_SANDBOX_ENABLED
+        value: "false"
+
+  - type: static
+    name: jatayu-web
+    runtime: static
+    buildCommand: "cd apps/web && npm install && npm run build"
+    staticPublishPath: apps/web/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_BASE_URL
+        value: https://jatayu-api.onrender.com/api/v1
+      # Must match JATAYU_API_KEY above. VITE_* values are public in the browser
+      # bundle — acceptable for a hackathon demo, not for a real deployment.
+      - key: VITE_API_KEY
+        sync: false

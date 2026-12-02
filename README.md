@@ -81,6 +81,26 @@ Set `LLM_PROVIDER` and the matching API key (see `jatayu/.env.example`) for real
 
 Outside development, set `JATAYU_API_KEY`. POST routes then require an `X-API-Key` header.
 
+## Live deployment (Render)
+
+[`render.yaml`](render.yaml) is a Blueprint that deploys both services from this repository:
+
+- `jatayu-api` → `https://jatayu-api.onrender.com` (FastAPI, port 10000)
+- `jatayu-web` → `https://jatayu-web.onrender.com` (static build of `apps/web`)
+
+In Render, choose **New → Blueprint**, connect the repository, and fill the four `sync: false` secrets:
+
+| Variable | Where | Value |
+| --- | --- | --- |
+| `JATAYU_API_KEY` | `jatayu-api` | Any strong shared string |
+| `VITE_API_KEY` | `jatayu-web` | **The same string** as above |
+| `JATAYU_GITHUB_TOKEN` | `jatayu-api` | A GitHub PAT with public-repo read access |
+| `FIREWORKS_API_KEY` | `jatayu-api` | A Fireworks AI key |
+
+The frontend bundle contains `VITE_API_KEY` by design (anything named `VITE_*` is public). That is acceptable for a demo; a production deployment should proxy mutating requests server-side instead.
+
+`JATAYU_SANDBOX_ENABLED=false` on Render because Render containers have no Docker daemon. The API still serves certificates, phased timelines, claims and evidence; Defibrillator runs must be executed on a host with Docker (see `jatayu/scripts/try_resurrection.py`). Free web services sleep after inactivity, so the first request after a pause takes a few seconds.
+
 ## Tests
 
 ```bash

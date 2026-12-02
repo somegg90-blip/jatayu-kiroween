@@ -69,7 +69,11 @@ class Settings(BaseSettings):
     )
     log_level: str = Field("INFO", description="Application log level.")
     cors_origins: list[str] = Field(
-        default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"],
+        default_factory=lambda: [
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "https://jatayu-web.onrender.com",
+        ],
         description="Origins permitted by CORS middleware.",
     )
 
