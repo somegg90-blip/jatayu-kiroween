@@ -1,11 +1,31 @@
-.venv
-.git
-.env
-.env.*
-*.db
-data
-tests
+# .dockerignore — only ignore files that should NOT be in the Docker image
 __pycache__
-.pytest_cache
-.ruff_cache
-.kiro
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.env
+.git/
+.gitignore
+.github/
+frontend/
+node_modules/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# IMPORTANT: Do NOT ignore these:
+# requirements.txt
+# jatayu/
+# Dockerfile
