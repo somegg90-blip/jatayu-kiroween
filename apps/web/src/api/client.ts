@@ -84,7 +84,7 @@ export function caseIdForRepo(repo: string): string {
 export async function startAutopsy(repo: string): Promise<JobAcceptance> {
   const fullName = normalizeRepo(repo);
   const { data } = await apiClient.post<JobAcceptance>(
-    '/inquest',
+    `/repos/${encodeURIComponent(fullName)}/inquest`,
     { repo: fullName },
   );
   return data;
