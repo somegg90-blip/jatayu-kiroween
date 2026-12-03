@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     max_repo_size_kb: int = Field(500_000, ge=1, description="Largest repository (GitHub-reported KB) to clone.")
     clone_timeout_seconds: int = Field(300, ge=5, description="Timeout for a git clone.")
     sandbox_enabled: bool = Field(True, description="Allow Docker sandbox runs. Disable where Docker is unavailable.")
+    host_sandbox_enabled: bool = Field(
+        False,
+        description="Allow process-level validation when Docker is unavailable. No container isolation.",
+    )
     sandbox_image_node: str = Field("node:20-slim", description="Image for Node.js validation runs.")
     sandbox_image_python: str = Field("python:3.11-slim", description="Image for Python validation runs.")
     sandbox_memory: str = Field("1g", description="Docker --memory limit for sandbox containers.")

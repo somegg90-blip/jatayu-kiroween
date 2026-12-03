@@ -43,6 +43,7 @@ from src.defibrillator.health import (
     detect_build_system,
     unmeasured_snapshot,
 )
+from src.defibrillator.process_sandbox import ProcessSandbox
 from src.defibrillator.reporter import ProofReporter
 from src.defibrillator.sandbox import DockerSandbox, SandboxError
 from src.evidence.graph import EvidenceGraph
@@ -1053,7 +1054,8 @@ async def _execute_resurrection_job(
     sandbox: DockerSandbox | None = None
     try:
         _progress(job_id, JobStage.PREPARING, 0.05, "Preparing resurrection")
-        if not settings.sandbox_enabled:
+        use_process_sandbox = not settings.sandbox_enabled and settings.host_sandbox_enabled
+        if not settings.sandbox_enabled and not use_process_sandbox:
             # Hosted deployments have no Docker daemon. Report an honest,
             # unmeasured proof of life rather than a hard failure.
             from src.defibrillator.health import unmeasured_snapshot
@@ -1067,7 +1069,7 @@ async def _execute_resurrection_job(
                 tasks=[],
                 remaining_risks=[
                     "Sandbox is disabled on this deployment; no build was executed.",
-                    "Run the Defibrillator on a host with Docker to measure a resurrection.",
+                    "Enable JATAYU_HOST_SANDBOX_ENABLED for process-level measurement.",
                 ],
                 pr_link=None,
             )
@@ -1127,7 +1129,7 @@ async def _execute_resurrection_job(
             workdir = await asyncio.to_thread(prepare_workdir, source, Path(tmp_dir) / "work")
 
             _progress(job_id, JobStage.RUNNING_SANDBOX, 0.20, "Measuring baseline in the sandbox")
-            sandbox = DockerSandbox()
+            sandbox = ProcessSandbox() if use_process_sandbox else DockerSandbox()
             checker = HealthChecker(sandbox)
             before, baseline_phases = await checker.measure_plan(plan, workdir, dep_age)
 
@@ -1146,6 +1148,8 @@ async def _execute_resurrection_job(
 
         _progress(job_id, JobStage.GENERATING_REPORT, 0.85, "Generating proof of life")
         remaining: list[str] = [f"Task {t.task_id} skipped: {t.detail}" for t in executed if t.status == "skipped"]
+        if use_process_sandbox:
+            remaining.insert(0, "Measured with a process-level sandbox on the host; no Docker container isolation.")
         remaining += [f"Task {t.task_id} failed: {t.detail}" for t in executed if t.status == "failed"]
         if after.build_status.value != "pass":
             remaining.append(f"Build is {after.build_status.value} with {after.failed_tests} failing tests")
