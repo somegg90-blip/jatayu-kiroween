@@ -372,7 +372,10 @@ export function CertificatePage({ repoId, repoFullName }: { repoId: string; repo
                     : 'border-caution/40 bg-caution/5 text-caution',
                 )}
               >
-                {resurrectionJob.message} The Proof of Life above now shows the measured result.
+                {resurrectionJob.message}{' '}
+                {resurrectionJob.stage === 'partial_success' && resurrectionJob.message.includes('not measured')
+                  ? 'The Proof of Life above states that no measurement was taken.'
+                  : 'The Proof of Life above now shows the measured result.'}
               </p>
             )}
           </section>
