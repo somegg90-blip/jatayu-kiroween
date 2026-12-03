@@ -96,8 +96,10 @@ export function caseIdForRepo(repo: string): string {
 /** Queue an asynchronous autopsy for a repository. */
 export async function startAutopsy(repo: string): Promise<JobAcceptance> {
   const fullName = normalizeRepo(repo);
+  // Path params must use the dashed repo id; owner/name belongs in the body.
+  const repoId = fullName.replace('/', '-');
   const { data } = await apiClient.post<JobAcceptance>(
-    `/repos/${encodeURIComponent(fullName)}/inquest`,
+    `/repos/${encodeURIComponent(repoId)}/autopsy`,
     { repo: fullName },
   );
   return data;
