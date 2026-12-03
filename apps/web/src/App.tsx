@@ -3,7 +3,14 @@ import { CertificatePage, ErrorBoundary } from '@/components';
 import { isValidRepo, normalizeRepo } from '@/api/client';
 
 /** Well-known deprecated or archived projects, offered as starting points. */
-const EXAMPLE_REPOS = ['request/request', 'bower/bower'];
+const EXAMPLE_REPOS = [
+  'kriskowal/q',
+  'bower/bower',
+  'request/request',
+  'left-pad/left-pad',
+  'petkaantonov/bluebird',
+  'sass/node-sass',
+];
 
 /** Read a shareable ?repo= parameter on first mount. The default is empty. */
 function initialRepo(): string {

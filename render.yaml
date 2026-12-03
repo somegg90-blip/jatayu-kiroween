@@ -17,7 +17,7 @@ services:
       - key: JATAYU_ENVIRONMENT
         value: production
       - key: JATAYU_CORS_ORIGINS
-        value: '["https://jatayu-web.onrender.com","http://localhost:5173"]'
+        value: '["https://jatayu-kiroween.vercel.app","https://jatayu-web.onrender.com","http://localhost:5173"]'
       - key: JATAYU_API_KEY
         sync: false # set the same value here and on jatayu-web as VITE_API_KEY
       - key: JATAYU_GITHUB_TOKEN

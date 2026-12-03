@@ -1054,7 +1054,33 @@ async def _execute_resurrection_job(
     try:
         _progress(job_id, JobStage.PREPARING, 0.05, "Preparing resurrection")
         if not settings.sandbox_enabled:
-            _fail_resurrection_job(job_id, "The sandbox is disabled on this deployment.")
+            # Hosted deployments have no Docker daemon. Report an honest,
+            # unmeasured proof of life rather than a hard failure.
+            from src.defibrillator.health import unmeasured_snapshot
+
+            snapshot = unmeasured_snapshot()
+            proof = ProofReporter().build(
+                repo_id=repo_id,
+                before=snapshot,
+                after=snapshot.model_copy(),
+                deltas=HealthChecker().compare(snapshot, snapshot),
+                tasks=[],
+                remaining_risks=[
+                    "Sandbox is disabled on this deployment; no build was executed.",
+                    "Run the Defibrillator on a host with Docker to measure a resurrection.",
+                ],
+                pr_link=None,
+            )
+            with _STORE_LOCK:
+                _RESURRECTIONS[repo_id] = ResurrectionResult(
+                    spec_id=spec.id, sandbox_result=[], proof_of_life=proof
+                )
+            update_job_status(
+                job_id,
+                JobStage.PARTIAL_SUCCESS,
+                1.0,
+                "Sandbox unavailable on this deployment — proof of life not measured.",
+            )
             return
 
         async with SessionFactory() as session:
