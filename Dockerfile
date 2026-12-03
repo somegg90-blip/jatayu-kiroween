@@ -2,9 +2,10 @@
 # The application code lives in jatayu/src and requirements in jatayu/requirements.txt.
 FROM python:3.11-slim
 
-# git is needed to clone repositories during an autopsy.
+# git is needed to clone repositories; nodejs/npm are needed by the host-side
+# fallback sandbox when Docker is unavailable (e.g. Railway).
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git \
+    && apt-get install -y --no-install-recommends git nodejs npm \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

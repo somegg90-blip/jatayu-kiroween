@@ -39,7 +39,7 @@ class Settings(BaseSettings):
         "Unset means open access, which is only allowed in development.",
     )
     rate_limit_per_minute: int = Field(60, ge=1, description="Mutating requests per client per minute.")
-    max_concurrent_jobs: int = Field(2, ge=1, description="Pipeline and sandbox jobs allowed to run at once.")
+    max_concurrent_jobs: int = Field(4, ge=1, description="Pipeline and sandbox jobs allowed to run at once.")
     job_ttl_seconds: int = Field(3600, ge=60, description="How long finished jobs stay in memory.")
     max_repo_size_kb: int = Field(500_000, ge=1, description="Largest repository (GitHub-reported KB) to clone.")
     clone_timeout_seconds: int = Field(300, ge=5, description="Timeout for a git clone.")
