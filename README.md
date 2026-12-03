@@ -81,7 +81,30 @@ Set `LLM_PROVIDER` and the matching API key (see `jatayu/.env.example`) for real
 
 Outside development, set `JATAYU_API_KEY`. POST routes then require an `X-API-Key` header.
 
-## Live deployment (Render)
+## Live deployment (Railway)
+
+[`railway.json`](railway.json) and the root [`Dockerfile`](Dockerfile) deploy the FastAPI backend from the repository root. Railway injects `$PORT`; the image falls back to 8000 locally.
+
+1. In Railway, create a project → **Deploy from GitHub repo** → select `jatayu-kiroween`.
+2. Railway detects `railway.json` and builds with the root `Dockerfile`.
+3. Add a **volume** mounted at `/data`. The app stores SQLite at `/data/jatayu.db` and generated reports under `/data/artifacts`. Without the volume, data is lost on every restart.
+4. Set these variables on the service:
+
+| Variable | Value |
+| --- | --- |
+| `JATAYU_API_KEY` | Any strong shared string |
+| `JATAYU_GITHUB_TOKEN` | GitHub PAT with public-repo read access |
+| `JATAYU_CORS_ORIGINS` | `["https://jatayu-kiroween.vercel.app","http://localhost:5173"]` |
+| `LLM_PROVIDER` | `fireworks` |
+| `FIREWORKS_API_KEY` | A Fireworks AI key |
+| `LLM_MODEL` | `accounts/fireworks/models/llama-v3p1-8b-instruct` |
+| `JATAYU_SANDBOX_ENABLED` | `false` (Railway containers have no Docker daemon) |
+
+5. Copy the generated Railway domain into the Vercel project's `VITE_API_BASE_URL`, e.g. `https://<your-service>.up.railway.app/api/v1`, and redeploy the frontend. `VITE_API_KEY` in Vercel must equal `JATAYU_API_KEY` in Railway.
+
+The Defibrillator cannot execute inside Railway (no Docker daemon); the API returns an honest `NOT VERIFIED` proof of life. Run real sandbox verification locally with `jatayu/scripts/try_resurrection.py`.
+
+## Live deployment (Render - alternative)
 
 [`render.yaml`](render.yaml) is a Blueprint that deploys both services from this repository:
 

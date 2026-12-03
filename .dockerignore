@@ -1,0 +1,28 @@
+# Root build context: keep the image small, never ship secrets or local data.
+.git
+.gitignore
+.kiro
+node_modules
+apps/web/node_modules
+dist
+apps/web/dist
+.venv
+jatayu/.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.hypothesis
+*.db
+*.db-journal
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# IMPORTANT: keep these in the build context:
+#   jatayu/requirements.txt
+#   jatayu/src/
+#   Dockerfile
