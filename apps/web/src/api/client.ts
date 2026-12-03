@@ -26,8 +26,21 @@ const DEBUG = import.meta.env.VITE_DEBUG_API === 'true';
 // deployments; production should put the key in a server-side proxy.
 const API_KEY = import.meta.env.VITE_API_KEY;
 
+/** Normalize the configured API base URL across deployment environments. */
+function resolveBaseUrl(raw: string | undefined): string {
+  let value = (raw ?? '/api/v1').trim();
+  // A bare hostname (no scheme) is treated as a relative path by the browser.
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*\./.test(value) && !value.includes('://')) {
+    value = `https://${value}`;
+  }
+  if (/^https?:\/\/[^/]+$/.test(value)) {
+    value = `${value}/api/v1`;
+  }
+  return value.replace(/\/$/, '');
+}
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? '/api/v1',
+  baseURL: resolveBaseUrl(import.meta.env.VITE_API_BASE_URL),
   timeout: 30_000,
   headers: {
     'Content-Type': 'application/json',
