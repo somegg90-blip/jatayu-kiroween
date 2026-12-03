@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -11,6 +12,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.api.routes import router
 from src.config import Settings, get_settings
 from src.db import init_db
+from src.seed import seed_demo_certificates
+
+logger = logging.getLogger(__name__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -26,8 +30,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        """Initialize database tables on startup."""
+        """Initialize database tables and seed demo certificates on startup."""
         await init_db()
+        try:
+            await seed_demo_certificates()
+        except Exception:
+            logger.exception("failed to seed demo certificates")
         yield
 
     app = FastAPI(
