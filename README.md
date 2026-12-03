@@ -99,6 +99,9 @@ Outside development, set `JATAYU_API_KEY`. POST routes then require an `X-API-Ke
 | `FIREWORKS_API_KEY` | A Fireworks AI key |
 | `LLM_MODEL` | `accounts/fireworks/models/llama-v3p1-8b-instruct` |
 | `JATAYU_SANDBOX_ENABLED` | `false` (Railway containers have no Docker daemon) |
+| `JATAYU_HOST_SANDBOX_ENABLED` | `true` to run validation commands directly on the host instead of in Docker |
+
+With the process fallback enabled, the Defibrillator executes the same install/test commands in a throwaway directory on the Railway host. It produces real before/after measurements, but there is **no container isolation** — enable it only for trusted repositories. The Proof of Life states this explicitly.
 
 5. Copy the generated Railway domain into the Vercel project's `VITE_API_BASE_URL`, e.g. `https://<your-service>.up.railway.app/api/v1`, and redeploy the frontend. `VITE_API_KEY` in Vercel must equal `JATAYU_API_KEY` in Railway.
 
