@@ -83,7 +83,7 @@ Outside development, set `JATAYU_API_KEY`. POST routes then require an `X-API-Ke
 
 ## Live deployment (Railway)
 
-[`railway.json`](railway.json) and the root [`Dockerfile`](Dockerfile) deploy the FastAPI backend from the repository root. Railway injects `$PORT`; the image falls back to 8000 locally.
+[`railway.json`](railway.json) and the root [`Dockerfile`](Dockerfile) deploy the FastAPI backend from the repository root. The app binds to port **8080**, which matches Railway's default public-domain target port.
 
 1. In Railway, create a project → **Deploy from GitHub repo** → select `jatayu-kiroween`.
 2. Railway detects `railway.json` and builds with the root `Dockerfile`.

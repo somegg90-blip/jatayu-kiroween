@@ -26,7 +26,7 @@ ENV JATAYU_DATABASE_URL=sqlite+aiosqlite:////data/jatayu.db \
     JATAYU_ARTIFACTS_PATH=/data/artifacts \
     PYTHONUNBUFFERED=1
 
-EXPOSE 8000
-
-# Railway injects $PORT; fall back to 8000 for local docker runs.
-CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Railway injects PORT=8080 by default. Bind to it explicitly.
+EXPOSE 8080
+ENV PORT=8080
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT}"]
